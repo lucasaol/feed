@@ -1,13 +1,21 @@
 import { Header } from "./components/Header"
+import { Sidebar } from "./components/Sidebar";
 
-import './global.css';
+import styles from "./App.module.css";
+import "./global.css";
 
 function App() {
 
   return (
     <>
     <Header />
-    <h1>Hello World</h1>
+
+    <div className={styles.wrapper}>
+      <Sidebar />
+      <main>
+      <h1>Hello World</h1>
+      </main>
+    </div>
     </>
   )
 }
