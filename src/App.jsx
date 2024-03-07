@@ -3,6 +3,7 @@ import { Sidebar } from "./components/Sidebar";
 
 import styles from "./App.module.css";
 import "./global.css";
+import { Post } from "./components/Post";
 
 function App() {
 
@@ -13,7 +14,15 @@ function App() {
     <div className={styles.wrapper}>
       <Sidebar />
       <main>
-      <h1>Hello World</h1>
+        <Post
+          author="Lucas"
+          content="lorem ipsum bla bla bla" 
+        />
+        <Post
+          author="Lucas A"
+          content="lorem ipsum bla bla bla" 
+        />
+
       </main>
     </div>
     </>
