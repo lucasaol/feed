@@ -16,7 +16,7 @@ export function Post() {
             </header>
 
             <div className={styles.content}>
-                <p></p>
+                <p>bla clbla ldklajskda</p>
             </div>
         </article>
     );
