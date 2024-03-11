@@ -2,7 +2,7 @@ import { ThumbsUp, Trash } from "phosphor-react";
 import styles from "./Comment.module.css";
 import { Avatar } from "./Avatar";
 
-export function Comment() {
+export function Comment({ content }) {
     return (
         <div className={styles.comment}>
         <Avatar src="https://github.com/lucasaol.png" hasBorder={false} />
@@ -19,9 +19,7 @@ export function Comment() {
                             <Trash size={24} />
                         </button>
                     </header>
-                    <p>
-                        mto bom parabens
-                    </p>
+                    <p>{content}</p>
                 </div>
                 <footer>
                     
