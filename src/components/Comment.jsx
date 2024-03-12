@@ -26,7 +26,7 @@ export function Comment({ id, content, onDeleteComment }) {
                 </div>
                 <footer>
                     
-                    <button onClick={() => setLikes(likes + 1)}>
+                    <button onClick={() => setLikes((state) => {return state + 1; })}>
                         <ThumbsUp size={20} />
                         Aplaudir <span>{likes}</span>
                     </button>
