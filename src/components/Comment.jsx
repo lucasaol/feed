@@ -1,12 +1,10 @@
 import { ThumbsUp, Trash } from "phosphor-react";
 import styles from "./Comment.module.css";
 import { Avatar } from "./Avatar";
+import { useState } from "react";
 
 export function Comment({ id, content, onDeleteComment }) {
-
-    function handleDeleteComment() {
-        onDeleteComment(id);
-    }
+    const [likes, setLikes] = useState(0);
 
     return (
         <div className={styles.comment}>
@@ -20,7 +18,7 @@ export function Comment({ id, content, onDeleteComment }) {
                             <time title="06 de março às 20:36" dateTime="2024-03-06 20:36:19">Cerca de 1h atrás</time>
                         </div>
 
-                        <button onClick={handleDeleteComment} title="Deletar comentário">
+                        <button onClick={() => onDeleteComment(id)} title="Deletar comentário">
                             <Trash size={24} />
                         </button>
                     </header>
@@ -28,9 +26,9 @@ export function Comment({ id, content, onDeleteComment }) {
                 </div>
                 <footer>
                     
-                    <button>
+                    <button onClick={() => setLikes(likes + 1)}>
                         <ThumbsUp size={20} />
-                        Aplaudir <span>20</span>
+                        Aplaudir <span>{likes}</span>
                     </button>
                 </footer>
             </div>
