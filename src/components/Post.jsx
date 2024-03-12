@@ -34,6 +34,13 @@ export function Post({author, publishedAt, content, postComments}) {
         setNewCommentText('');
     }
 
+    function deleteComment(commentId) {
+        const commentsAfterDelete = comments.filter( comment => {
+            return comment.id != commentId;
+        });
+        setComments(commentsAfterDelete);
+    }
+
     return (
         <article className={styles.post}>
             <header>
@@ -87,8 +94,10 @@ export function Post({author, publishedAt, content, postComments}) {
                 {comments.map(comment => {
                     return (
                         <Comment
-                          key={comment.id} 
-                          content={comment.content}
+                            key={comment.id} 
+                            id={comment.id} 
+                            content={comment.content}
+                            onDeleteComment={deleteComment}
                         />
                     );
                 })}
