@@ -1,11 +1,34 @@
-import { useState } from 'react';
+import { ChangeEvent, FormEvent, InvalidEvent, useState } from 'react';
 import { Avatar } from './Avatar';
 import { Comment } from './Comment';
 import styles from './Post.module.css';
 import { format, formatDistanceToNow } from 'date-fns';
 import ptBR from 'date-fns/locale/pt-BR';
 
-export function Post({author, publishedAt, content, postComments}) {
+interface Author {
+    name: string;
+    role: string;
+    avatarUrl: string;
+};
+
+interface Content {
+    type: 'paragraph' | 'link';
+    content: string;
+};
+
+interface Comment {
+    id: number;
+    content: string;
+};
+
+interface PostProps {
+    author: Author,
+    publishedAt: Date;
+    content: Content[];
+    postComments: Comment[];
+}
+
+export function Post({author, publishedAt, content, postComments}: PostProps) {
 
     const [comments, setComments] = useState(postComments);
     const [newCommentText, setNewCommentText] = useState('');
@@ -19,16 +42,16 @@ export function Post({author, publishedAt, content, postComments}) {
         suffix: true
     });
 
-    function handleNewCommentInvalid() {
+    function handleNewCommentInvalid(event: InvalidEvent<HTMLTextAreaElement>) {
         event.target.setCustomValidity("Campo obrigatório!");
     }
 
-    function handleNewCommentChange() {
+    function handleNewCommentChange(event: ChangeEvent<HTMLTextAreaElement>) {
         event.target.setCustomValidity("");
         setNewCommentText(event.target.value);
     }
 
-    function handleCreateNewComment() {
+    function handleCreateNewComment(event: FormEvent) {
         event.preventDefault();
         const newComment = {
             id: comments.length + 1,
@@ -39,7 +62,7 @@ export function Post({author, publishedAt, content, postComments}) {
         setNewCommentText('');
     }
 
-    function deleteComment(commentId) {
+    function deleteComment(commentId: number) {
         const commentsAfterDelete = comments.filter( comment => {
             return comment.id != commentId;
         });
@@ -52,7 +75,7 @@ export function Post({author, publishedAt, content, postComments}) {
         <article className={styles.post}>
             <header>
                 <div className={styles.author}>
-                    <Avatar src={author.avatarUrl} />
+                    <Avatar src={author.avatarUrl}  />
                     <div className={styles.authorInfo}>
                         <strong>{author.name}</strong>
                         <span>{author.role}</span>
